@@ -1,0 +1,998 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kokiiiy♥️🌏</title>
+    <meta property="og:title" content="Kokiiiy♥️🌏">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Amiri for lovely Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Fonts & Pastel Theme Variables */
+        :root {
+            --pink-bg: #fff0f5;
+            --pink-soft: #f8e1ee;
+            --lavender-soft: #e8d5f2;
+            --pink-accent: #ff85a2;
+            --pink-deep: #d63384;
+            --purple-accent: #9d4edd;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--pink-bg) 0%, var(--pink-soft) 45%, var(--lavender-soft) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a2c40;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-letter {
+            font-family: 'Amiri', 'Tajawal', serif;
+            line-height: 2;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 45px rgba(214, 51, 132, 0.14), 0 4px 12px rgba(157, 78, 221, 0.08);
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .page.active {
+            display: flex;
+        }
+        .page.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Floating Background Hearts & Sparkles */
+        .bg-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.55;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { opacity: 0.65; }
+            85% { opacity: 0.55; }
+            100% {
+                transform: translateY(-15vh) rotate(25deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Shake Animation for Wrong Password */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* Fingerprint Ring & Glow */
+        .fp-ring-progress {
+            transition: stroke-dashoffset 0.08s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .fp-btn {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .fp-btn.holding {
+            transform: scale(0.94);
+            box-shadow: 0 0 38px rgba(255, 133, 162, 0.85), 0 0 70px rgba(214, 51, 132, 0.45);
+        }
+        .fp-icon {
+            transition: filter 0.3s ease, color 0.3s ease;
+        }
+        .fp-btn.holding .fp-icon {
+            filter: drop-shadow(0 0 12px rgba(255, 92, 138, 0.9));
+        }
+
+        /* Envelope CSS Animation */
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 190px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #f9d1e0, #e6ccf5);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.22);
+        }
+        .envelope-letter {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 12px;
+            height: 155px;
+            background: #fffafd;
+            border-radius: 12px;
+            border: 1px solid #ffd6e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 110px;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-95px);
+        }
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+        .heart-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            transition: all 0.4s ease;
+        }
+
+        /* Cute Custom Scrollbar for Letter */
+        .letter-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 192, 203, 0.2);
+            border-radius: 10px;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 133, 162, 0.6);
+            border-radius: 10px;
+        }
+
+        /* Voice Note Waveform Bars */
+        .wave-bar {
+            width: 3px;
+            border-radius: 99px;
+            background: #e2a4c1;
+            transition: background 0.2s ease;
+        }
+        .wave-bar.played {
+            background: #d63384;
+        }
+        .playing .wave-bar {
+            animation: wavePulse 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes wavePulse {
+            0% { transform: scaleY(0.55); }
+            100% { transform: scaleY(1.25); }
+        }
+
+        /* Cake Candles Flicker & Smoke */
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 0.65s ease-in-out infinite alternate;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .flame.out {
+            opacity: 0 !important;
+            transform: scale(0) translateY(-8px) !important;
+            animation: none;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1, 1) rotate(-2deg); opacity: 0.95; }
+            50% { transform: scale(0.92, 1.1) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1.05, 0.94) rotate(-1deg); opacity: 0.9; }
+        }
+        .smoke {
+            opacity: 0;
+            transform: translateY(0) scale(0.5);
+        }
+        .smoke.rising {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+        @keyframes smokeRise {
+            0% { opacity: 0.75; transform: translateY(0) scale(0.6); }
+            60% { opacity: 0.4; transform: translateY(-28px) scale(1.3); }
+            100% { opacity: 0; transform: translateY(-48px) scale(1.9); }
+        }
+
+        /* Primary Pastel Button */
+        .pastel-btn {
+            background: linear-gradient(135deg, #ff85a2 0%, #d63384 100%);
+            box-shadow: 0 8px 22px rgba(214, 51, 132, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .pastel-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(214, 51, 132, 0.35);
+        }
+        .pastel-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center p-4">
+
+    <!-- Floating Hearts & Sparkles Container -->
+    <div id="particles-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto">
+
+        <!-- ============================================
+             PAGE 1: Password Gate (صفحة الباسوورد)
+             ============================================ -->
+        <section id="page-1" class="page active visible flex-col items-center justify-center min-h-[85vh]">
+            <div class="glass-card rounded-3xl p-7 w-full text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-tr from-pink-200 to-purple-200 flex items-center justify-center shadow-inner text-3xl">
+                    🔒
+                </div>
+                <h1 class="text-2xl font-extrabold text-[#d63384] mb-2">استني يا بطتي 🔒</h1>
+                <p class="text-sm text-[#7a4b68] mb-6 font-medium">تاريخ أول مرة اتكلمنا فيه 🥹</p>
+
+                <div class="space-y-4">
+                    <input
+                        id="password-input"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="اكتب التاريخ هنا"
+                        class="w-full text-center tracking-widest text-lg font-bold py-3.5 px-4 rounded-2xl border-2 border-pink-200 bg-white/80 focus:outline-none focus:border-[#ff85a2] focus:ring-4 focus:ring-pink-100 transition text-[#5a2a47]"
+                        dir="ltr"
+                    />
+                    <button
+                        id="password-btn"
+                        class="pastel-btn w-full text-white font-bold py-3.5 rounded-2xl text-base cursor-pointer"
+                    >
+                        افتح المفاجأة 🤍
+                    </button>
+                </div>
+
+                <!-- Dynamic Feedback Message -->
+                <p id="password-msg" class="mt-4 text-sm font-bold min-h-[22px] transition-all"></p>
+            </div>
+        </section>
+
+        <!-- ============================================
+             PAGE 2: Interactive Fingerprint Auth
+             ============================================ -->
+        <section id="page-2" class="page flex-col items-center justify-center min-h-[85vh] text-center">
+            <div class="glass-card rounded-3xl p-8 w-full flex flex-col items-center">
+                <span class="inline-block px-4 py-1 rounded-full bg-pink-100/90 text-[#d63384] text-xs font-bold mb-6">
+                    تأكيد هوية بطتي ✨
+                </span>
+
+                <!-- Fingerprint Interactive Circle -->
+                <div class="relative w-44 h-44 flex items-center justify-center mb-6">
+                    <!-- SVG Progress Ring -->
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 180 180">
+                        <circle cx="90" cy="90" r="80" fill="none" stroke="rgba(255, 133, 162, 0.25)" stroke-width="6"></circle>
+                        <circle
+                            id="fp-progress-ring"
+                            class="fp-ring-progress"
+                            cx="90" cy="90" r="80"
+                            fill="none"
+                            stroke="url(#fpGrad)"
+                            stroke-width="6"
+                            stroke-linecap="round"
+                            stroke-dasharray="502.65"
+                            stroke-dashoffset="502.65"
+                        ></circle>
+                        <defs>
+                            <linearGradient id="fpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff85a2"/>
+                                <stop offset="100%" stop-color="#9d4edd"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Pastel Pink Pressable Button -->
+                    <button
+                        id="fp-btn"
+                        aria-label="حط بصمة صوباعك"
+                        class="fp-btn relative w-32 h-32 rounded-full bg-gradient-to-br from-[#ffe3ec] via-[#ffc2d4] to-[#f3d1f4] border-2 border-white flex items-center justify-center shadow-lg cursor-pointer"
+                    >
+                        <!-- Pastel Pink Fingerprint SVG -->
+                        <svg class="fp-icon w-20 h-20 text-[#d63384]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                            <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                            <path d="M2 12a10 10 0 0 1 18-6"/>
+                            <path d="M2 16h.01"/>
+                            <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                            <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                            <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <h2 class="text-xl font-extrabold text-[#d63384] mb-1">حط بصمة صوباعك القمر يا كوكي🙈</h2>
+                <p class="text-xs tracking-widest uppercase text-[#9d4edd] font-bold mb-3" dir="ltr">hold your finger</p>
+                <p id="fp-status" class="text-xs text-[#8a5676] min-h-[18px]">اضغط وفضل دايس ثانيتين 💗</p>
+            </div>
+        </section>
+
+        <!-- ============================================
+             PAGE 3: Envelope (صفحة الظرف)
+             ============================================ -->
+        <section id="page-3" class="page flex-col items-center justify-center min-h-[85vh] text-center">
+            <h2 class="text-2xl font-extrabold text-[#d63384] mb-8 drop-shadow-sm">أشطر كوكي 🍪🤍</h2>
+
+            <div id="envelope-wrapper" class="envelope-wrapper mx-auto mb-8">
+                <!-- Back of envelope -->
+                <div class="envelope-back"></div>
+
+                <!-- Sliding Letter Card -->
+                <div class="envelope-letter">
+                    <span class="text-2xl mb-1">💌</span>
+                    <span class="text-xs font-bold text-[#d63384]">جواب عشانك أنت</span>
+                </div>
+
+                <!-- Front folds SVG -->
+                <svg class="envelope-front" viewBox="0 0 280 190" fill="none">
+                    <path d="M0 18 L140 112 L0 190 Z" fill="#f7c6da" opacity="0.95"/>
+                    <path d="M280 18 L140 112 L280 190 Z" fill="#e6cbf7" opacity="0.95"/>
+                    <path d="M0 190 L140 100 L280 190 Z" fill="#fce4ee"/>
+                </svg>
+
+                <!-- Top Flap SVG -->
+                <svg class="envelope-flap" viewBox="0 0 280 110" fill="none">
+                    <path d="M0 0 H280 L140 102 Z" fill="url(#flapGrad)"/>
+                    <defs>
+                        <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffb3c6"/>
+                            <stop offset="100%" stop-color="#d8b4f8"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- Heart Seal -->
+                <div class="heart-seal w-12 h-12 rounded-full bg-white shadow-md flex items-center justify-center text-2xl border-2 border-pink-200">
+                    💗
+                </div>
+            </div>
+
+            <p id="envelope-hint" class="text-sm font-bold text-[#7a4b68] bg-white/60 px-5 py-2 rounded-full shadow-sm animate-pulse">
+                دوس على الظرف عشان يفتح 💌
+            </p>
+        </section>
+
+        <!-- ============================================
+             PAGE 4: The Love Letter (صفحة الجواب)
+             ============================================ -->
+        <section id="page-4" class="page flex-col items-center justify-center py-4">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 w-full">
+                <!-- Decorative Header -->
+                <div class="text-center mb-4 pb-3 border-b border-pink-200/70">
+                    <p class="text-xs font-bold text-[#9d4edd] tracking-wide mb-1">✦ جواب عشانك أنت ✦</p>
+                    <h2 class="text-2xl font-extrabold text-[#d63384]" dir="ltr">My Caramel♥️🌏</h2>
+                </div>
+
+                <!-- Scrollable Letter Content -->
+                <div class="letter-scroll font-letter max-h-[56vh] overflow-y-auto pl-2 pr-1 text-[16.5px] sm:text-[17.5px] text-[#4a263b] text-right space-y-2.5 leading-relaxed">
+                    <p>كوكي حبيبي قلبي🥹🫂</p>
+                    <p>كل سنه وانت طيب وبخير دايما يا حبيبي••مبسوطه ان دا تالت عيد ميلاد ليك واحنا سوا🥹♥️</p>
+                    <p>انت اكبر واحن راجل في عيني.. وفي نفس الوقت بكون شيفاك كوكي حبيبي الصغنون بكون خايفه عليك زي أبني🥹🫂</p>
+                    <p>انت غالي عندي أوي أوي ووجودك مهم عندي أوي يا كوكي...</p>
+                    <p>انت اول حد عقلي وقلبي حبه من صغري وانت دايما الوحيد اللي نفسي نكون سوا عمر ما قلبي حب غيرك ولا عيني شافت حد غير كريم وبس🙈♥️</p>
+                    <p>يمكن مش ببينلك دا كتير بس انت وجودك في حياتي بيفرق اوي</p>
+                    <p>مفيش مره بجيلك وانا خايفه وشايله هم وتقفل غير وانا حاسه اني مبسوطه ومش شايله هم حاجه مجرد بس ما بييجي في بالي ان كريم موجود بتطمن🥹♥️</p>
+                    <p>حقيقي عاوزه اقولك شكرا علي كل مره كنت بكلمك فيها وانا حاسه اني دي آخر الدنيا وتخرجني من اللي انا فيه😭🫂</p>
+                    <p>انا بحبك اوي يا كريم بحب كل تفصيله فيك.. ملامحك وصوت ضحكتك وهزارك حتي رخامتك عليا بكون حباها منك..</p>
+                    <p>بدعيلك دايما تبقي مرتاح وبالك رايق وتحقق كل اللي نفسك فيه واشوفك مبسوط دايما والسنه دي تكون أحلي وأحن عليك من كل السنين اللي فاتت🥹♥️♥️♥️♥️♥️♥️</p>
+                    <p>نفسي نفضل سوا لحد ما نوصل ونتجوز ونعيش أحلي ايام واحنا مع بعض و وقتها نبقي نفتكر الأيام دي ونضحك عليها بعد كل دا ما يعدي..</p>
+                    <p>عاوزه اقولك اني معاك وجمبك في اي وقت ومش عاوزه حد غيرك وهفضل طول عمري أحبك ومفيش اي بعد هيأثر علي اي حاجه بينا🥹🫂</p>
+                    <p>انت حبيبي وبابايا وأبني وصحبي وكل حاجه ليا وانا واثقه فيك وعارفه انك قد تقتي دي..</p>
+                    <p>ببقي فخوره بيك في كل حاجه بتعملها او حتي مجرد محاوله انا شيفاك احسن راجل في الدنيا وهتفضل كدا في عيني دايما🥹♥️</p>
+                    <p>وعاوزه افهمك ان اي شد مني في الكلام بكون غيرانه عليك وحقيقي دماغي بتسوحني اوي يا كريم متزعلش مني انا بحبك وبغير عليك زي ما انت كمان ما بتغير عليا😔🫂</p>
+                    <p>انت تستاهل كل حاجه حلوه في الدنيا يا حبيبي🌏🫂</p>
+                    <p>مبسوطه اوي اننا سوا كان حلم بالنسبالي ومبسوطه علي كل ذكري حلوه بينا انت كنت سبب فيها وكل مره كنت بتفرحني وتخليني راجعه من معاك حاسه اني اكتر وحده مبسوطه في الدنيا🥹🫂</p>
+                    <p>حقيقي محظوظه انك معايا ربنا يهديك دايما يا كريم ويباركلي في عمرك♥️♥️🫂</p>
+                    <p>كل سنه وانت منور حياتي يا كوكي🫂♥️</p>
+                    <p>أحلي وأجمل بطه في الدنيا تكبر سنه😚🙈🫂</p>
+                </div>
+
+                <!-- Signature -->
+                <div class="mt-4 pt-3 border-t border-pink-200/70 text-left">
+                    <p class="text-lg font-extrabold text-[#d63384]">أروتك 🥹</p>
+                </div>
+
+                <!-- Next Button -->
+                <button
+                    onclick="goToPage(5)"
+                    class="pastel-btn w-full mt-4 text-white font-bold py-3.5 rounded-2xl text-base cursor-pointer"
+                >
+                    لسه في مفاجأة كمان 🎶
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================
+             PAGE 5: Memory / Voice Note & Portrait Photo
+             ============================================ -->
+        <section id="page-5" class="page flex-col items-center justify-center py-4">
+            <div class="glass-card rounded-3xl p-6 w-full text-center space-y-5">
+                <!-- Memory Caption Above -->
+                <div class="text-[#5a2a47] font-bold leading-relaxed text-[15px]">
+                    <p>الأغنيه دي بتفكرني بذكريات حلوه اوي بينا حقيقي🥹</p>
+                    <p>دايما بفتكرك لما بسمعها</p>
+                    <p class="text-[#d63384] text-sm mt-1">(وقت ما كنت بتحاول تشقطني)</p>
+                </div>
+
+                <!-- Voice Note Player Bubble -->
+                <div class="bg-gradient-to-r from-[#ffe5ef] to-[#f2e2fa] border border-white rounded-3xl p-3.5 shadow-sm flex items-center gap-3" dir="ltr">
+                    <!-- Hidden Audio Element (Drop song.mp3 in same folder or upload via subtle button) -->
+                    <audio id="voice-audio" preload="metadata">
+                        <source src="song.mp3" type="audio/mpeg">
+                        <source src="1000969466.mp4" type="video/mp4">
+                    </audio>
+
+                    <!-- Play/Pause Button -->
+                    <button
+                        id="voice-play-btn"
+                        aria-label="Play voice note"
+                        class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-[#ff85a2] to-[#d63384] text-white flex items-center justify-center shadow-md cursor-pointer transition active:scale-90"
+                    >
+                        <svg id="play-icon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="pause-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Waveform Bars -->
+                    <div id="waveform" class="flex-1 flex items-center justify-between gap-[2.5px] h-9 px-1">
+                        <!-- Bars injected by JS -->
+                    </div>
+
+                    <!-- Timer -->
+                    <span id="voice-timer" class="text-xs font-bold text-[#9d4edd] min-w-[34px] text-right">0:41</span>
+                </div>
+
+                <!-- Subtle Audio Picker Helper -->
+                <div class="flex justify-center -mt-3">
+                    <label class="text-[11px] text-[#9d4edd]/80 hover:text-[#d63384] cursor-pointer underline decoration-dotted">
+                        اختاري ملف الأغنية من موبايلك (اختياري)
+                        <input id="audio-file-input" type="file" accept="audio/*,video/*" class="hidden">
+                    </label>
+                </div>
+
+                <!-- Portrait Couple Photo (Vertical Polaroid Frame) -->
+                <div class="bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-pink-100 mx-auto max-w-[235px]">
+                    <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-pink-50 flex items-center justify-center">
+                        <img
+                            id="couple-photo"
+                            src="couple.jpg"
+                            alt="صورة كوكي وأروتك"
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/300x400/ffe3ec/d63384?text=Koki+%26+Aroutak';"
+                        />
+                        <!-- Quick Upload Overlay if she wants to pick from gallery -->
+                        <label class="absolute bottom-2 left-2 bg-white/80 backdrop-blur-sm text-[#d63384] text-[10px] font-bold px-2.5 py-1 rounded-full shadow cursor-pointer hover:bg-white transition">
+                            📷 تغيير الصورة
+                            <input id="photo-file-input" type="file" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                    <p class="mt-3 text-2xl font-extrabold text-[#d63384] font-letter tracking-wide">
+                        بحبك <span class="text-lg">♥️</span>
+                    </p>
+                </div>
+
+                <!-- Next Button -->
+                <button
+                    onclick="goToPage(6)"
+                    class="pastel-btn w-full text-white font-bold py-3.5 rounded-2xl text-base cursor-pointer"
+                >
+                    آخر حاجه يا كوكي 🎂
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================
+             PAGE 6: Birthday Cake & Candles (صفحة التورتة)
+             ============================================ -->
+        <section id="page-6" class="page flex-col items-center justify-center min-h-[85vh] text-center">
+            <div class="glass-card rounded-3xl p-7 w-full flex flex-col items-center relative overflow-hidden">
+                <!-- Twinkling Pastel Stars -->
+                <span class="absolute top-5 right-6 text-pink-400 text-lg animate-pulse">✦</span>
+                <span class="absolute top-12 left-7 text-purple-400 text-sm animate-bounce">✧</span>
+                <span class="absolute bottom-24 right-7 text-pink-300 text-base animate-pulse">★</span>
+
+                <h2 class="text-2xl font-extrabold text-[#d63384] mb-6">طفي الشمع بقا😂♥️</h2>
+
+                <!-- Two-Tier Pastel Pink Cake SVG with 5 Candles -->
+                <div id="cake-container" class="cursor-pointer select-none my-2" title="دوس عشان تطفي الشمع">
+                    <svg class="w-64 h-60 mx-auto drop-shadow-lg" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Gold/Cream Plate -->
+                        <ellipse cx="130" cy="212" rx="108" ry="16" fill="#f5e1c0" stroke="#e3c58e" stroke-width="2"/>
+                        <ellipse cx="130" cy="209" rx="102" ry="12" fill="#fff5e6"/>
+
+                        <!-- Bottom Tier -->
+                        <rect x="42" y="148" width="176" height="62" rx="12" fill="#fff8fa" stroke="#f7cad8" stroke-width="1.5"/>
+                        <!-- Pink Icing Drips Bottom -->
+                        <path d="M42 158 C42 148 48 148 54 148 H206 C212 148 218 148 218 158 V164 C212 178 200 176 196 164 C192 178 176 180 172 164 C166 180 150 180 144 164 C138 182 122 182 116 164 C110 180 94 180 88 164 C84 178 68 178 64 164 C58 176 48 176 42 164 Z" fill="#ffb3c6"/>
+                        <!-- Gold Pearl Band Bottom -->
+                        <line x1="44" y1="194" x2="216" y2="194" stroke="#e9cfa0" stroke-width="3"/>
+                        <circle cx="72" cy="194" r="3.5" fill="#fff5e6" stroke="#dfc089"/>
+                        <circle cx="102" cy="194" r="3.5" fill="#fff5e6" stroke="#dfc089"/>
+                        <circle cx="130" cy="194" r="3.5" fill="#fff5e6" stroke="#dfc089"/>
+                        <circle cx="158" cy="194" r="3.5" fill="#fff5e6" stroke="#dfc089"/>
+                        <circle cx="188" cy="194" r="3.5" fill="#fff5e6" stroke="#dfc089"/>
+
+                        <!-- Top Tier -->
+                        <rect x="68" y="96" width="124" height="54" rx="10" fill="#fff8fa" stroke="#f7cad8" stroke-width="1.5"/>
+                        <!-- Pink Icing Drips Top -->
+                        <path d="M68 106 C68 96 74 96 80 96 H180 C186 96 192 96 192 106 V112 C186 126 174 126 168 112 C162 128 148 128 142 112 C136 128 124 128 118 112 C112 128 98 128 92 112 C86 126 74 126 68 112 Z" fill="#ff85a2"/>
+                        <!-- Gold Pearl Band Top -->
+                        <line x1="70" y1="136" x2="190" y2="136" stroke="#e9cfa0" stroke-width="2.5"/>
+                        <circle cx="96" cy="136" r="2.8" fill="#fff5e6" stroke="#dfc089"/>
+                        <circle cx="130" cy="136" r="2.8" fill="#fff5e6" stroke="#dfc089"/>
+                        <circle cx="164" cy="136" r="2.8" fill="#fff5e6" stroke="#dfc089"/>
+
+                        <!-- 5 Candles (Bodies) -->
+                        <rect x="86" y="64" width="7" height="33" rx="3" fill="#ffd6e6"/>
+                        <rect x="106" y="59" width="7" height="38" rx="3" fill="#fff0c4"/>
+                        <rect x="126.5" y="55" width="7" height="42" rx="3" fill="#ff85a2"/>
+                        <rect x="147" y="59" width="7" height="38" rx="3" fill="#fff0c4"/>
+                        <rect x="167" y="64" width="7" height="33" rx="3" fill="#ffd6e6"/>
+
+                        <!-- Wicks -->
+                        <line x1="89.5" y1="64" x2="89.5" y2="57" stroke="#5a3e36" stroke-width="1.5"/>
+                        <line x1="109.5" y1="59" x2="109.5" y2="52" stroke="#5a3e36" stroke-width="1.5"/>
+                        <line x1="130" y1="55" x2="130" y2="48" stroke="#5a3e36" stroke-width="1.5"/>
+                        <line x1="150.5" y1="59" x2="150.5" y2="52" stroke="#5a3e36" stroke-width="1.5"/>
+                        <line x1="170.5" y1="64" x2="170.5" y2="57" stroke="#5a3e36" stroke-width="1.5"/>
+
+                        <!-- Animated Flames -->
+                        <g class="flame" id="flame-1">
+                            <ellipse cx="89.5" cy="49" rx="5.5" ry="9" fill="#ffd166"/>
+                            <ellipse cx="89.5" cy="51" rx="3" ry="5" fill="#fff8dc"/>
+                        </g>
+                        <g class="flame" id="flame-2" style="animation-delay: 0.15s">
+                            <ellipse cx="109.5" cy="44" rx="5.5" ry="9" fill="#ffd166"/>
+                            <ellipse cx="109.5" cy="46" rx="3" ry="5" fill="#fff8dc"/>
+                        </g>
+                        <g class="flame" id="flame-3" style="animation-delay: 0.3s">
+                            <ellipse cx="130" cy="40" rx="6" ry="10" fill="#ffbe0b"/>
+                            <ellipse cx="130" cy="42" rx="3.2" ry="5.5" fill="#fff8dc"/>
+                        </g>
+                        <g class="flame" id="flame-4" style="animation-delay: 0.2s">
+                            <ellipse cx="150.5" cy="44" rx="5.5" ry="9" fill="#ffd166"/>
+                            <ellipse cx="150.5" cy="46" rx="3" ry="5" fill="#fff8dc"/>
+                        </g>
+                        <g class="flame" id="flame-5" style="animation-delay: 0.1s">
+                            <ellipse cx="170.5" cy="49" rx="5.5" ry="9" fill="#ffd166"/>
+                            <ellipse cx="170.5" cy="51" rx="3" ry="5" fill="#fff8dc"/>
+                        </g>
+
+                        <!-- Rising Smoke Puffs (shown when blown out) -->
+                        <circle class="smoke" cx="89.5" cy="50" r="5" fill="#e5d5de"/>
+                        <circle class="smoke" cx="109.5" cy="45" r="5" fill="#e5d5de"/>
+                        <circle class="smoke" cx="130" cy="41" r="6" fill="#e5d5de"/>
+                        <circle class="smoke" cx="150.5" cy="45" r="5" fill="#e5d5de"/>
+                        <circle class="smoke" cx="170.5" cy="50" r="5" fill="#e5d5de"/>
+                    </svg>
+                </div>
+
+                <!-- Closing Message (appears after candles blow out) -->
+                <div id="cake-closing" class="opacity-0 translate-y-3 transition-all duration-700 mt-2">
+                    <p class="text-lg font-extrabold text-[#d63384] mb-4">كل سنة وأنت طيب يا كوكي 🎂🤍</p>
+                    <button
+                        onclick="restartExperience()"
+                        class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#9d4edd] font-bold text-sm shadow border border-purple-100 cursor-pointer transition"
+                    >
+                        إعادة من الأول ↺
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* ============================================
+           1. Floating Background Hearts & Sparkles
+           ============================================ */
+        function createBackgroundParticles() {
+            const container = document.getElementById('particles-layer');
+            const symbols = ['💗', '💕', '🤍', '✨', '🌸', '💜'];
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('span');
+                el.className = 'bg-particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (14 + Math.random() * 14) + 'px';
+                el.style.animationDuration = (9 + Math.random() * 11) + 's';
+                el.style.animationDelay = (-Math.random() * 15) + 's';
+                container.appendChild(el);
+            }
+        }
+        createBackgroundParticles();
+
+        /* ============================================
+           2. Page Navigation Controller
+           ============================================ */
+        let currentPage = 1;
+        let cakeTimer = null;
+        let candlesOut = false;
+
+        function goToPage(num) {
+            const oldPage = document.getElementById(`page-${currentPage}`);
+            const newPage = document.getElementById(`page-${num}`);
+            if (!newPage || oldPage === newPage) return;
+
+            oldPage.classList.remove('visible');
+            setTimeout(() => {
+                oldPage.classList.remove('active');
+                newPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                requestAnimationFrame(() => {
+                    newPage.classList.add('visible');
+                });
+                currentPage = num;
+
+                // Trigger timed candle blowout on Page 6
+                if (num === 6) {
+                    resetCandles();
+                    clearTimeout(cakeTimer);
+                    cakeTimer = setTimeout(blowOutCandles, 2000);
+                }
+            }, 350);
+        }
+
+        /* ============================================
+           3. Page 1: Password Gate Logic
+           ============================================ */
+        const pwInput = document.getElementById('password-input');
+        const pwBtn = document.getElementById('password-btn');
+        const pwMsg = document.getElementById('password-msg');
+
+        function checkPassword() {
+            const raw = pwInput.value.trim();
+            // Strip spaces, slashes, dashes, dots
+            const cleaned = raw.replace(/[\s\/\-\.]/g, '');
+
+            if (cleaned === '27102024') {
+                pwMsg.textContent = 'أشطر كوكي في الدنيا! 🥹♥️';
+                pwMsg.className = 'mt-4 text-sm font-bold text-[#d63384]';
+                pwBtn.disabled = true;
+                spawnBurst();
+                setTimeout(() => {
+                    pwBtn.disabled = false;
+                    goToPage(2);
+                }, 1100);
+            } else {
+                pwMsg.textContent = 'غلط يا كوكي 😅 ركّز يا بطتي!';
+                pwMsg.className = 'mt-4 text-sm font-bold text-[#e63946]';
+                pwInput.classList.remove('shake');
+                void pwInput.offsetWidth; // trigger reflow
+                pwInput.classList.add('shake');
+            }
+        }
+
+        pwBtn.addEventListener('click', checkPassword);
+        pwInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        /* ============================================
+           4. Page 2: Fingerprint Press & Hold Logic
+           ============================================ */
+        const fpBtn = document.getElementById('fp-btn');
+        const fpRing = document.getElementById('fp-progress-ring');
+        const fpStatus = document.getElementById('fp-status');
+        const ringCircumference = 2 * Math.PI * 80; // ~502.65
+        let fpProgress = 0;
+        let fpInterval = null;
+        let fpCompleted = false;
+
+        function startHold(e) {
+            if (fpCompleted) return;
+            e.preventDefault();
+            fpBtn.classList.add('holding');
+            fpStatus.textContent = 'خليك دايس... 💗';
+
+            clearInterval(fpInterval);
+            fpInterval = setInterval(() => {
+                fpProgress += 4;
+                if (fpProgress >= 100) {
+                    fpProgress = 100;
+                    clearInterval(fpInterval);
+                    fpCompleted = true;
+                    fpStatus.textContent = 'اتفتح يا قمر! 🥹🤍';
+                    spawnBurst();
+                    setTimeout(() => goToPage(3), 550);
+                }
+                const offset = ringCircumference - (fpProgress / 100) * ringCircumference;
+                fpRing.style.strokeDashoffset = offset;
+            }, 60); // ~1.5 seconds to fill
+        }
+
+        function stopHold() {
+            if (fpCompleted) return;
+            fpBtn.classList.remove('holding');
+            clearInterval(fpInterval);
+            fpInterval = setInterval(() => {
+                fpProgress -= 6;
+                if (fpProgress <= 0) {
+                    fpProgress = 0;
+                    clearInterval(fpInterval);
+                    fpStatus.textContent = 'اضغط وفضل دايس ثانيتين 💗';
+                }
+                const offset = ringCircumference - (fpProgress / 100) * ringCircumference;
+                fpRing.style.strokeDashoffset = offset;
+            }, 30);
+        }
+
+        fpBtn.addEventListener('mousedown', startHold);
+        window.addEventListener('mouseup', stopHold);
+        fpBtn.addEventListener('touchstart', startHold, { passive: false });
+        window.addEventListener('touchend', stopHold);
+        window.addEventListener('touchcancel', stopHold);
+
+        /* ============================================
+           5. Page 3: Interactive Envelope Logic
+           ============================================ */
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const envelopeHint = document.getElementById('envelope-hint');
+        let envOpened = false;
+
+        envelopeWrapper.addEventListener('click', () => {
+            if (envOpened) return;
+            envOpened = true;
+            envelopeWrapper.classList.add('open');
+            envelopeHint.textContent = 'بيفتح لك أحلى جواب... 🥹💌';
+            envelopeHint.classList.remove('animate-pulse');
+            spawnBurst();
+            setTimeout(() => goToPage(4), 1250);
+        });
+
+        /* ============================================
+           6. Page 5: Voice Note Player & Photo Picker
+           ============================================ */
+        const waveformEl = document.getElementById('waveform');
+        const playBtn = document.getElementById('voice-play-btn');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const voiceTimer = document.getElementById('voice-timer');
+        const voiceAudio = document.getElementById('voice-audio');
+        const audioFileInput = document.getElementById('audio-file-input');
+        const photoFileInput = document.getElementById('photo-file-input');
+        const couplePhoto = document.getElementById('couple-photo');
+
+        const TOTAL_DURATION = 41; // 41 seconds clip
+        const barHeights = [10,16,24,14,28,20,12,26,32,18,14,24,30,22,12,18,28,24,16,12,22,30,26,16,12,20,14,10];
+        let isPlaying = false;
+        let simTimer = null;
+        let simSeconds = 0;
+
+        // Build waveform bars
+        barHeights.forEach((h, idx) => {
+            const bar = document.createElement('div');
+            bar.className = 'wave-bar';
+            bar.style.height = h + 'px';
+            bar.style.animationDelay = (idx * 0.05) + 's';
+            waveformEl.appendChild(bar);
+        });
+        const waveBars = waveformEl.querySelectorAll('.wave-bar');
+
+        function formatTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const mins = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+        }
+
+        function updateWaveform(progressRatio) {
+            const activeCount = Math.floor(progressRatio * waveBars.length);
+            waveBars.forEach((b, i) => {
+                b.classList.toggle('played', i <= activeCount);
+            });
+        }
+
+        function setPlayingUI(playing) {
+            isPlaying = playing;
+            playIcon.classList.toggle('hidden', playing);
+            pauseIcon.classList.toggle('hidden', !playing);
+            waveformEl.classList.toggle('playing', playing);
+        }
+
+        function toggleVoiceNote() {
+            if (isPlaying) {
+                setPlayingUI(false);
+                voiceAudio.pause();
+                clearInterval(simTimer);
+            } else {
+                setPlayingUI(true);
+                // Try playing real audio file; if unavailable, simulate smoothly
+                const playPromise = voiceAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        startSimulation();
+                    });
+                } else {
+                    startSimulation();
+                }
+            }
+        }
+
+        function startSimulation() {
+            clearInterval(simTimer);
+            simTimer = setInterval(() => {
+                simSeconds += 0.25;
+                if (simSeconds >= TOTAL_DURATION) {
+                    simSeconds = 0;
+                    clearInterval(simTimer);
+                    setPlayingUI(false);
+                    updateWaveform(0);
+                    voiceTimer.textContent = '0:41';
+                    return;
+                }
+                voiceTimer.textContent = formatTime(simSeconds);
+                updateWaveform(simSeconds / TOTAL_DURATION);
+            }, 250);
+        }
+
+        voiceAudio.addEventListener('timeupdate', () => {
+            if (!isNaN(voiceAudio.duration) && voiceAudio.duration > 0) {
+                voiceTimer.textContent = formatTime(voiceAudio.currentTime);
+                updateWaveform(voiceAudio.currentTime / voiceAudio.duration);
+            }
+        });
+        voiceAudio.addEventListener('ended', () => {
+            setPlayingUI(false);
+            updateWaveform(0);
+            voiceTimer.textContent = '0:41';
+        });
+
+        playBtn.addEventListener('click', toggleVoiceNote);
+
+        // Allow user to pick local audio/video file
+        audioFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                clearInterval(simTimer);
+                simSeconds = 0;
+                voiceAudio.src = URL.createObjectURL(file);
+                voiceAudio.load();
+                setPlayingUI(false);
+            }
+        });
+
+        // Allow user to pick local couple photo
+        photoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                couplePhoto.src = URL.createObjectURL(file);
+            }
+        });
+
+        /* ============================================
+           7. Page 6: Cake Candle Blowout & Restart
+           ============================================ */
+        const cakeContainer = document.getElementById('cake-container');
+        const cakeClosing = document.getElementById('cake-closing');
+
+        function blowOutCandles() {
+            if (candlesOut) return;
+            candlesOut = true;
+            document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
+            document.querySelectorAll('.smoke').forEach(s => s.classList.add('rising'));
+            cakeClosing.classList.remove('opacity-0', 'translate-y-3');
+            spawnBurst();
+        }
+
+        function resetCandles() {
+            candlesOut = false;
+            document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
+            document.querySelectorAll('.smoke').forEach(s => s.classList.remove('rising'));
+            cakeClosing.classList.add('opacity-0', 'translate-y-3');
+        }
+
+        cakeContainer.addEventListener('click', () => {
+            clearTimeout(cakeTimer);
+            blowOutCandles();
+        });
+
+        function restartExperience() {
+            pwInput.value = '';
+            pwMsg.textContent = '';
+            fpProgress = 0;
+            fpCompleted = false;
+            fpRing.style.strokeDashoffset = ringCircumference;
+            fpStatus.textContent = 'اضغط وفضل دايس ثانيتين 💗';
+            envOpened = false;
+            envelopeWrapper.classList.remove('open');
+            envelopeHint.textContent = 'دوس على الظرف عشان يفتح 💌';
+            envelopeHint.classList.add('animate-pulse');
+            voiceAudio.pause();
+            clearInterval(simTimer);
+            setPlayingUI(false);
+            simSeconds = 0;
+            voiceTimer.textContent = '0:41';
+            updateWaveform(0);
+            goToPage(1);
+        }
+
+        /* ============================================
+           8. Cute Heart Burst Helper
+           ============================================ */
+        function spawnBurst() {
+            const symbols = ['💗', '✨', '🤍', '💕', '🎉'];
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('span');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.position = 'fixed';
+                el.style.left = '50%';
+                el.style.top = '50%';
+                el.style.fontSize = (18 + Math.random() * 14) + 'px';
+                el.style.pointerEvents = 'none';
+                el.style.zIndex = '50';
+                el.style.transition = 'all 1s cubic-bezier(0.22, 1, 0.36, 1)';
+                document.body.appendChild(el);
+
+                const angle = (Math.PI * 2 * i) / 14;
+                const dist = 70 + Math.random() * 90;
+                requestAnimationFrame(() => {
+                    el.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist - 30}px) scale(0.7)`;
+                    el.style.opacity = '0';
+                });
+                setTimeout(() => el.remove(), 1050);
+            }
+        }
+    </script>
+</body>
+</html>
+```
