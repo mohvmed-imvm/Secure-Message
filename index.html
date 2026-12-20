@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f5">
+<title>Secure-Message</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Sevillana&display=swap" rel="stylesheet">
+<meta property="og:title" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="veil" aria-hidden="true"></div>
+<div id="particles" aria-hidden="true"></div>
+
+<main>
+
+<!-- PAGE 1 -->
+<section id="page-1" class="page active visible">
+  <div class="card">
+    <div class="lock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.7" r="1.2" fill="currentColor"/></svg>
+    </div>
+    <h1>استني يا توتي</h1>
+    <p class="sub">تاريخ أول مرة اتكلمنا فيه 😉</p>
+    <input id="pw" type="text" inputmode="numeric" autocomplete="off" placeholder="اكتب الباسوورد هنا" dir="ltr">
+    <button id="pw-btn" class="btn">افتح الهدية ♡</button>
+    <p id="pw-msg"></p>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page-2" class="page">
+  <div class="card" style="display:flex;flex-direction:column;align-items:center">
+    <span class="tag">حط صباعك عشان نتاكد ✦</span>
+    <div class="fp-wrap">
+      <svg class="ring" viewBox="0 0 180 180" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff85a2"/><stop offset="1" stop-color="#9d4edd"/></linearGradient></defs>
+        <circle cx="90" cy="90" r="80" fill="none" stroke="rgba(255,133,162,.25)" stroke-width="6"/>
+        <circle id="fp-ring" cx="90" cy="90" r="80" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+      </svg>
+      <button id="fp-btn" aria-label="حط بصمة صوباعك">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+        </svg>
+      </button>
+    </div>
+    <h2>يلا يلا عشان تشوف المفاجاه اللي عملاهالك</h2>
+    <p class="en">HOLD YOUR FINGER</p>
+    <p id="fp-status">دوس وافضل دايس ثانيتين ♡</p>
+  </div>
+</section>
+
+<!-- PAGE 3 : الظرف -->
+<section id="page-3" class="page">
+  <h2>أشطر كوكي ♡</h2>
+
+  <div class="env-scene">
+    <div id="env" class="env" role="button" aria-label="افتح الظرف">
+      <div class="env-shadow"></div>
+      <div class="env-back"></div>
+
+      <div class="env-letter">
+        <span class="heart">♡</span>
+        <span class="to">لكوكي</span>
+      </div>
+
+      <!-- الجيب الأمامي -->
+      <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="pL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edcbcf"/><stop offset="1" stop-color="#d8a7b2"/></linearGradient>
+          <linearGradient id="pR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c0c8"/><stop offset="1" stop-color="#cf9fad"/></linearGradient>
+          <linearGradient id="pB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e3b8c0"/><stop offset="1" stop-color="#f4d6d6"/></linearGradient>
+          <filter id="grainF" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .22  0 0 0 0 .3  0 0 0 .38 0" result="t"/>
+            <feComposite in="t" in2="SourceGraphic" operator="in" result="tc"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tc"/></feMerge>
+          </filter>
+          <filter id="blobF"><feGaussianBlur stdDeviation="9"/></filter>
+          <clipPath id="envClip"><rect width="300" height="200" rx="12"/></clipPath>
+        </defs>
+        <g clip-path="url(#envClip)">
+          <path d="M0 0 L150 112 L0 200Z" fill="url(#pL)" filter="url(#grainF)"/>
+          <path d="M300 0 L150 112 L300 200Z" fill="url(#pR)" filter="url(#grainF)"/>
+          <path d="M0 200 L150 100 L300 200Z" fill="url(#pB)" filter="url(#grainF)"/>
+          <g filter="url(#blobF)">
+            <ellipse cx="90" cy="150" rx="55" ry="26" fill="#fff" opacity=".28"/>
+            <ellipse cx="230" cy="120" rx="46" ry="30" fill="#b07a89" opacity=".22"/>
+            <ellipse cx="150" cy="178" rx="70" ry="16" fill="#fff" opacity=".3"/>
+          </g>
+          <path d="M0 200 L150 100 L300 200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
+          <path d="M0 202 L150 102 L300 202" fill="none" stroke="rgba(110,50,70,.18)" stroke-width="1.6"/>
+          <path d="M0 0 L150 112" fill="none" stroke="rgba(110,50,70,.12)" stroke-width="1.2"/>
+          <path d="M300 0 L150 112" fill="none" stroke="rgba(110,50,70,.12)" stroke-width="1.2"/>
+        </g>
+        <rect x=".5" y=".5" width="299" height="199" rx="12" fill="none" stroke="rgba(110,50,70,.28)"/>
+      </svg>
+
+      <!-- الغطاء -->
+      <svg class="env-flap" viewBox="0 0 300 125" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d0d3"/><stop offset=".6" stop-color="#e0b2ba"/><stop offset="1" stop-color="#d49fac"/></linearGradient>
+          <filter id="grainG" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .22  0 0 0 0 .3  0 0 0 .38 0" result="t"/>
+            <feComposite in="t" in2="SourceGraphic" operator="in" result="tc"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tc"/></feMerge>
+          </filter>
+        </defs>
+        <path d="M0 0 H300 L160 119 Q150 127 140 119 Z" fill="url(#fgr)" filter="url(#grainG)"/>
+        <path d="M2 1 L142 120 Q150 126 158 120 L298 1" fill="none" stroke="rgba(110,50,70,.2)" stroke-width="1.4"/>
+        <path d="M6 3 L145 118" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+      </svg>
+
+      <!-- ختم الشمع -->
+      <svg class="env-seal" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="wax" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#dc4261"/><stop offset=".55" stop-color="#a5203f"/><stop offset="1" stop-color="#6a1126"/></radialGradient>
+        </defs>
+        <path d="M32 3 C41 1.5 47 6 53 12 C60 18 62.5 27 60 35 C62.5 44 57 53 49 58 C41 63 31 62.5 24 60.5 C15 58 6.5 51 4 42 C1 33 4 24 9 17 C14 9 22 4.5 32 3Z" fill="url(#wax)"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.6"/>
+        <circle cx="32" cy="33" r="21" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
+        <path d="M32 45 C19.5 36 18.5 27.5 24.3 24.4 C28 22.5 31 24.8 32 27.5 C33 24.8 36 22.5 39.7 24.4 C45.5 27.5 44.5 36 32 45Z" fill="#8c162e" stroke="rgba(255,255,255,.22)" stroke-width=".9"/>
+        <ellipse cx="22" cy="15" rx="10" ry="4.6" transform="rotate(-28 22 15)" fill="#fff" opacity=".16"/>
+      </svg>
+    </div>
+  </div>
+
+  <p id="env-hint" class="hint pulse">!open me</p>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page-4" class="page page-top">
+  <div class="paper">
+    <div class="l-head">
+      <small></small>
+      <h2 id="l-title">حمودي</h2>
+    </div>
+    <div class="letter" id="letter"></div>
+    <div class="sign" id="l-sign">فريده 🥹</div>
+  </div>
+  <button class="btn paper-btn" data-go="5">لسه في مفاجأة كمان ♡</button>
+</section>
+
+<!-- PAGE 5 -->
+<section id="page-5" class="page page-top">
+  <div class="card">
+    <div class="cap">
+      <p>الاغنيه اللي بتفكرني بيك♡</p>
+      <p></p>
+      <p class="small"></p>
+    </div>
+
+    <div id="voice" class="voice">
+      <audio id="audio" preload="metadata" playsinline></audio>
+      <button id="v-btn" aria-label="تشغيل">
+        <svg id="v-play" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="v-pause" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <div id="wave"></div>
+      <span id="v-time">0:41</span>
+    </div>
+
+    <!-- معرض الصور -->
+    <div id="gallery" class="gallery">
+      <div id="slides" class="slides"></div>
+      <button id="g-prev" class="g-arrow g-prev" aria-label="السابقة">‹</button>
+      <button id="g-next" class="g-arrow g-next" aria-label="التالية">›</button>
+      <p id="g-count" class="g-count"></p>
+    </div>
+
+    <button class="btn" data-go="6">آخر حاجه يا كوكي ♡</button>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section id="page-6" class="page">
+  <div class="card">
+    <h2>طفي الشمع</h2>
+    <svg id="cake" viewBox="0 -30 300 310" fill="none" aria-label="تورتة"></svg>
+    <div id="closing">
+      <p>كل سنة وأنت طيب يا ياحبيبي ♡</p>
+      <button id="restart" class="ghost">من الأول ↺</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
